@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142b31" />
+    <title>Planos de acesso · Hermes</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell nav">
+        <a href="#planos" class="brand" aria-label="Hermes, início"
+          ><i aria-hidden="true"></i>Hermes</a
+        >
+        <nav aria-label="Navegação">
+          <a href="#planos">Planos</a><a href="#biblioteca">Minha biblioteca</a>
+        </nav>
+        <span class="sandbox">Ambiente de teste</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">Clube de conhecimento</p>
+          <h1 id="hero-title">Planos de acesso<span>.</span></h1>
+          <p>
+            Ciência, filosofia e matemática em uma só biblioteca. Escolha o
+            ritmo da sua assinatura.
+          </p>
+        </div>
+        <div class="sky" aria-hidden="true">
+          <div class="orbits"><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <div id="plans-view" class="checkout">
+        <section aria-labelledby="plans-title">
+          <h2 id="plans-title">Escolha seu plano</h2>
+          <p class="subhead">Todos os planos incluem a biblioteca completa.</p>
+          <fieldset id="plan-list">
+            <legend class="sr">Período de assinatura</legend>
+          </fieldset>
+        </section>
+        <aside class="summary" aria-labelledby="summary-title">
+          <p class="kicker">Checkout de teste</p>
+          <h2 id="summary-title">Resumo do pedido</h2>
+          <div class="line">
+            <span>Assinatura</span><strong id="chosen">—</strong>
+          </div>
+          <div class="line">
+            <span>Período</span><strong id="period">—</strong>
+          </div>
+          <div class="total">
+            <span>Total do ciclo</span><strong id="total">—</strong>
+          </div>
+          <button id="pay" disabled>Simular pagamento</button>
+          <p class="fine" id="mode">Carregando o ambiente de teste…</p>
+        </aside>
+      </div>
+      <section id="library-view" hidden aria-labelledby="library-title">
+        <p class="kicker">Área do assinante</p>
+        <h2 id="library-title">Minha biblioteca</h2>
+        <p id="library-status" role="status"></p>
+        <div id="lessons"></div>
+        <a class="action-link" id="back" href="#planos">Ver planos</a>
+      </section>
+    </main>
+    <footer class="shell">
+      <span>Hermes · Clube de conhecimento</span
+      ><span>Projeto de demonstração</span>
+    </footer>
+  </body>
+</html>
