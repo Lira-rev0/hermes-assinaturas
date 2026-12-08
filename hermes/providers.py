@@ -92,11 +92,7 @@ class StripeProvider:
     def current(self, subscription_id: str) -> Snapshot | None:
         sub = self.client.subscriptions.retrieve(subscription_id, {"expand": ["latest_invoice"]})
         meta = sub.metadata
-        if (
-            sub.livemode
-            or meta.get("application") not in {"hermes", "orbita"}
-            or not meta.get("order_id")
-        ):
+        if sub.livemode or meta.get("application") != "hermes" or not meta.get("order_id"):
             return None
         invoice = sub.latest_invoice
         items = sub["items"]["data"]

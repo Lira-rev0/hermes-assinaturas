@@ -32,7 +32,7 @@ class Selection(BaseModel):
 
 
 def owner(request: Request, response: Response | None = None) -> str:
-    token = request.cookies.get("hermes_demo") or request.cookies.get("orbita_demo", "")
+    token = request.cookies.get("hermes_demo", "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{43}", token):
         if response is None:
             raise HTTPException(401, "Abra a página de planos para iniciar a sessão de teste.")
@@ -164,10 +164,7 @@ def create_app() -> FastAPI:
     mode = os.getenv("BILLING_MODE", "local")
     if mode not in {"local", "stripe"}:
         raise ValueError("BILLING_MODE deve ser local ou stripe.")
-    path = (
-        Path(os.getenv("HERMES_DATA_DIR") or os.getenv("ORBITA_DATA_DIR", "data"))
-        / f"{mode}.sqlite3"
-    )
+    path = Path(os.getenv("HERMES_DATA_DIR") or "data") / f"{mode}.sqlite3"
     if mode == "local":
         return build_app(path, LocalProvider(path))
     secret = os.getenv("STRIPE_WEBHOOK_SECRET", "")

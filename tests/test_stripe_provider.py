@@ -152,11 +152,3 @@ def test_ignores_unrelated_subscription(monkeypatch, foreign):
         sub["metadata"]["application"] = "other"
     install_transport(monkeypatch, lambda *_: sub)
     assert StripeProvider("sk_test_fictional", "prod_demo").current("sub_demo") is None
-
-
-def test_recognizes_subscription_created_before_rename(monkeypatch):
-    sub = subscription()
-    sub["metadata"]["application"] = "orbita"
-    install_transport(monkeypatch, lambda *_: sub)
-    snapshot = StripeProvider("sk_test_fictional", "prod_demo").current("sub_demo")
-    assert snapshot.paid_until == 100

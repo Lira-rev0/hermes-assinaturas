@@ -12,8 +12,7 @@ from hermes.db import connection
 from hermes.providers import Snapshot
 
 
-@pytest.mark.parametrize("cookie_name", ["hermes_demo", "orbita_demo"])
-def test_browser_closed_then_payment_and_lost_ack(app, db_path, sandbox, cookie_name):
+def test_browser_closed_then_payment_and_lost_ack(app, db_path, sandbox):
     with TestClient(app) as first:
         first.get("/api/session")
         cookie = first.cookies.get("hermes_demo")
@@ -25,7 +24,7 @@ def test_browser_closed_then_payment_and_lost_ack(app, db_path, sandbox, cookie_
         assert send_event(stripe).status_code == 200
         assert stripe.get("/api/library").status_code == 401
     with TestClient(app) as returning:
-        returning.cookies.set(cookie_name, cookie)
+        returning.cookies.set("hermes_demo", cookie)
         assert len(returning.get("/api/library").json()["lessons"]) == 3
         assert returning.get("/api/session").json()["subscription"]["paid_until"] == sandbox.end
     assert counts(db_path) == (1, 1)
